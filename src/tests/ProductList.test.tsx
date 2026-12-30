@@ -1,4 +1,5 @@
 import { render, screen, fireEvent } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import ProductList from "../modules/products/components/ProductList";
 import { useAppStore } from "../app/store";
 
@@ -7,7 +8,11 @@ beforeEach(() => {
 });
 
 test("renders product list and adds new product", () => {
-  render(<ProductList />);
+  render(
+    <MemoryRouter>
+      <ProductList />
+    </MemoryRouter>
+  );
   expect(screen.getByText("لیست محصولات")).toBeInTheDocument();
   expect(screen.getByText("محصول اول")).toBeInTheDocument();
 
