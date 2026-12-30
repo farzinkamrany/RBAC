@@ -7,7 +7,7 @@ beforeEach(() => {
   useAppStore.setState({ products: [{ id: 1, name: "محصول اول" }] });
 });
 
-test("renders product list and adds new product", () => {
+test("renders product list and validates required fields", () => {
   render(
     <MemoryRouter>
       <ProductList />
@@ -18,6 +18,11 @@ test("renders product list and adds new product", () => {
 
   const addButton = screen.getByText("افزودن محصول");
   fireEvent.click(addButton);
+  expect(screen.getByText("عنوان محصول الزامی است.")).toBeInTheDocument();
 
-  expect(screen.getByText("محصول جدید")).toBeInTheDocument();
+  fireEvent.change(screen.getByPlaceholderText("عنوان محصول"), {
+    target: { value: "محصول جدید" },
+  });
+  fireEvent.click(addButton);
+  expect(screen.getByText("حداقل یک تصویر محصول الزامی است.")).toBeInTheDocument();
 });
