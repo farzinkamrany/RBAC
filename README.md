@@ -1,56 +1,69 @@
-# 🛒 Role-Based Access Control (RBAC) Dashboard
+# Role-Based Access Control (RBAC) Dashboard
 
-یک داشبورد مدیریتی ماژولار با **React + TypeScript** که قابلیت کنترل دسترسی بر اساس نقش (Role-Based Access Control) دارد.  
-کاربران بر اساس نقش خود (Admin یا User) به بخش‌های مختلف برنامه دسترسی دارند.  
-امکانات شامل مدیریت کاربران، مدیریت محصولات، آپلود چندعکس با پیش‌نمایش و Single Product Page می‌باشد.
+A modular **React 18 + TypeScript** admin dashboard demonstrating scalable **Role-Based Access Control (RBAC)** architecture with dynamic module registration, permission-gated routes, Zustand state management, and Vitest unit tests.
 
----
+## Features
 
-## 🚀 ویژگی‌ها
+- **Role-based authentication & access control** (`Admin` / `User`)
+- **Permission-gated routing** using React Router v6 and `ProtectedRoute`
+- **Dynamic module auto-loading** via `import.meta.glob` (`core/loadModules.tsx`)
+- **Centralized registries** for modules (`core/moduleRegistry.ts`) and permissions (`core/permissionRegistry.ts`)
+- **Users module** (`UserList`, `UserForm`) restricted to authorized roles
+- **Products module** (`ProductList`, `ProductDetail`, `ProductEdit`) with multi-image preview and modal lightbox
+- **Responsive UI** styled with Tailwind CSS
+- **Automated tests** using Vitest and React Testing Library
 
-- **ورود بر اساس نقش (Admin/User)**
-- **محافظت از مسیرها** با React Router v6 و `ProtectedRoute`
-- **مدیریت کاربران** (فقط Admin)
-- **مدیریت محصولات**
-- **آپلود چند عکس با Preview**
-- **نمایش عکس‌ها در سایز بزرگ با کلیک**
-- **صفحه جزئیات محصول (Single Product Page)**
-- **ویرایش محصولات فقط توسط Admin**
-- **کنترل دسترسی دقیق بر اساس مجوزهای Role-Based Access Control (RBAC)**
-- **State Management** با Zustand (`useAppStore`)
-- **طراحی واکنش‌گرا** با Tailwind CSS
+## Tech Stack
 
----
+- **Core:** React 18, TypeScript 5, Vite 4
+- **Routing:** React Router v6
+- **State:** Zustand
+- **Styling:** Tailwind CSS 3, PostCSS
+- **Testing:** Vitest, React Testing Library, `@testing-library/jest-dom`
 
-## 🛠 تکنولوژی‌ها
+## Architecture
 
-- **React 18**
-- **TypeScript**
-- **React Router v6**
-- **Zustand** (State Management)
-- **Tailwind CSS**
+Each domain feature lives under `src/modules/<feature>/` as a self-contained unit exporting its own routes, permissions, and registration entry point:
 
----
+```text
+src/
+├── app/
+│   ├── permissions.ts
+│   ├── routes.tsx
+│   └── store.ts                # Zustand app store
+├── components/
+│   ├── Modal.tsx
+│   ├── ProtectedRoute.tsx      # Permission & role guard
+│   └── Unauthorized.tsx
+├── core/
+│   ├── loadModules.tsx         # Auto-discovers modules via import.meta.glob
+│   ├── moduleRegistry.ts
+│   ├── permissionRegistry.ts
+│   └── routes/
+├── modules/
+│   ├── products/               # components, permissions, routes, index
+│   └── users/                  # components, permissions, routes, index
+├── pages/
+│   └── Home.tsx
+└── tests/
+    ├── ProductList.test.tsx
+    └── UserList.test.tsx
+```
 
-## 🏗 معماری پروژه
+## Getting Started
 
-پروژه بر اساس ساختار ماژولار ساخته شده است. هر ماژول دارای:
+```bash
+git clone https://github.com/farzinkamrany/RBAC.git
+cd RBAC
+npm install
+npm run dev
+```
 
-- **کامپوننت‌ها** داخل پوشه‌ی `components`
-- **مسیرها (Routes)** در فایل `routes.ts` با آرایه‌ای از `RouteObject`
-- **مجوزها (Permissions)** در فایل `permissions.ts`
-- **ثبت ماژول و مجوزها** در فایل `index.ts`
+## Scripts
 
-فایل مرکزی `core/moduleRegistry.ts` مسئول ثبت ماژول‌ها و مسیرهای آنهاست و به کمک `import.meta.glob` در `core/loadModules.ts` تمام ماژول‌ها به صورت خودکار بارگذاری می‌شوند.
-
----
-
-## ⚙️ نحوه راه‌اندازی پروژه
-
-1. کلون کردن پروژه و نصب وابستگی‌ها:
-
-   ```bash
-   git clone <repository-url>
-   npm install
-   npm run dev
-   ```
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start Vite development server |
+| `npm run build` | Build production bundle |
+| `npm run preview` | Preview production build locally |
+| `npm test` | Run Vitest unit tests |
