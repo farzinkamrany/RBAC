@@ -1,10 +1,11 @@
-import create from "zustand";
+import { create } from "zustand";
+import { Role, Roles } from "./permissions";
 
 export interface User {
   id: number;
   name: string;
   email: string;
-  role: "admin" | "user";
+  role: Role;
 }
 
 export interface Product {
@@ -32,12 +33,12 @@ export const useAppStore = create<AppState>((set) => ({
     id: 1,
     name: "مدیر نمونه",
     email: "admin@example.com",
-    role: "admin",
+    role: Roles.ADMIN,
   },
 
   users: [
-    { id: 1, name: "مدیر نمونه", email: "admin@example.com", role: "admin" },
-    { id: 2, name: "کاربر نمونه", email: "user@example.com", role: "user" },
+    { id: 1, name: "مدیر نمونه", email: "admin@example.com", role: Roles.ADMIN },
+    { id: 2, name: "کاربر نمونه", email: "user@example.com", role: Roles.USER },
   ],
 
   products: [],

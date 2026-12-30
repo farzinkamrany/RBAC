@@ -2,9 +2,15 @@ import { Routes, Route, RouteObject } from "react-router-dom";
 import Unauthorized from "../components/Unauthorized";
 import ProtectedRoute from "../components/ProtectedRoute";
 import { getModuleDefs } from "../core/moduleRegistry";
-import { Roles } from "../app/permissions";
+import { Role, Roles } from "../app/permissions";
 import Home from "../pages/Home";
-function renderRoutes(routes: RouteObject[], allowedRoles?: string[]) {
+
+const MODULE_ROLE_GUARDS: Record<string, Role[]> = {
+  products: [Roles.ADMIN, Roles.USER],
+  users: [Roles.ADMIN],
+};
+
+function renderRoutes(routes: RouteObject[], allowedRoles?: Role[]) {
   return routes.map((route, index) => {
     const element = allowedRoles ? (
       <ProtectedRoute allowedRoles={allowedRoles}>
@@ -14,9 +20,10 @@ function renderRoutes(routes: RouteObject[], allowedRoles?: string[]) {
       route.element
     );
 
-    return <Route key={index} path={route.path} element={element} />;
+    return <Route key={route.path ?? index} path={route.path} element={element} />;
   });
 }
+
 const AppRoutes = () => {
   const modules = getModuleDefs();
   return (
@@ -24,14 +31,7 @@ const AppRoutes = () => {
       <Route path="/" element={<Home />} />
       {modules.map((module) => {
         if (!module.routes) return null;
-
-        let allowedRoles: string[] | undefined = undefined;
-
-        if (module.name === "products")
-          allowedRoles = [Roles.ADMIN, Roles.USER];
-        else if (module.name === "users") allowedRoles = [Roles.ADMIN];
-
-        return renderRoutes(module.routes, allowedRoles);
+        return renderRoutes(module.routes, MODULE_ROLE_GUARDS[module.name]);
       })}
       <Route path="/unauthorized" element={<Unauthorized />} />
       <Route
